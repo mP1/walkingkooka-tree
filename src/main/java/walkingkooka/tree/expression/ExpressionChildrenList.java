@@ -58,47 +58,36 @@ abstract class ExpressionChildrenList<T extends ExpressionChildrenList<T>> exten
     @Override
     public final ImmutableList<Expression> subList(final int from,
                                                    final int to) {
-        if (from < 0) {
-            throw new IndexOutOfBoundsException("Invalid from index " + from + " < 0");
-        }
+        return this.subListMaybeSame(
+            from,
+            to,
+            () -> {
+                final ImmutableList<Expression> immutableList;
 
-        if (to < from) {
-            throw new IndexOutOfBoundsException("Invalid to index " + to + " < " + from);
-        }
+                switch (to - from) {
+                    case 1:
+                        immutableList = ExpressionChildrenListUnary.with(
+                            this.get(from)
+                        );
+                        break;
+                    case 2:
+                        immutableList = ExpressionChildrenListBinary.with(
+                            this.get(from),
+                            this.get(from + 1)
+                        );
+                        break;
+                    default:
+                        immutableList = new ExpressionChildrenListVariable(
+                            this.toList()
+                                .subList(
+                                    from,
+                                    to
+                                )
+                        );
+                }
 
-        final int size = this.size();
-        if (to > size) {
-            throw new IndexOutOfBoundsException("Invalid to index " + to + " > " + size);
-        }
-
-        if (0 == from && size == to) {
-            return this;
-        }
-
-        final ImmutableList<Expression> immutableList;
-
-        switch (to - from) {
-            case 1:
-                immutableList = ExpressionChildrenListUnary.with(
-                    this.get(from)
-                );
-                break;
-            case 2:
-                immutableList = ExpressionChildrenListBinary.with(
-                    this.get(from),
-                    this.get(from + 1)
-                );
-                break;
-            default:
-                immutableList = new ExpressionChildrenListVariable(
-                    this.toList()
-                        .subList(
-                            from,
-                            to
-                        )
-                );
-        }
-
-        return immutableList;
+                return immutableList;
+            }
+        );
     }
 }
