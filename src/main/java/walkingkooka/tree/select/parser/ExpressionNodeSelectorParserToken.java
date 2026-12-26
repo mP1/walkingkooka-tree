@@ -36,11 +36,10 @@ public final class ExpressionNodeSelectorParserToken extends ParentNodeSelectorP
                                               final String text) {
         super(value, text);
 
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(value);
-        final int count = without.size();
-        if (count < 1) {
-            throw new IllegalArgumentException("Expected at least 1 token but got " + count + "=" + without);
-        }
+        final List<ParserToken> without = ParserToken.filterWithoutNoiseAndGreaterThanEqualCount(
+            value,
+            1
+        );
     }
 
     // children.........................................................................................................

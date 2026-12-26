@@ -36,11 +36,11 @@ public final class FunctionNodeSelectorParserToken extends ParentNodeSelectorPar
                                             final String text) {
         super(value, text);
 
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(value);
-        final int count = without.size();
-        if (count < 1) {
-            throw new IllegalArgumentException("Expected at least 1 tokens but got " + count + "=" + without);
-        }
+        final List<ParserToken> without = ParserToken.filterWithoutNoiseAndGreaterThanEqualCount(
+            value,
+            1
+        );
+        
         final NodeSelectorParserToken name = without.get(0).cast(NodeSelectorParserToken.class);
         if (!name.isFunctionName()) {
             throw new IllegalArgumentException("Function name missing from " + value);

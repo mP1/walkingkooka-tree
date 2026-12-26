@@ -37,11 +37,10 @@ public final class NegativeNodeSelectorParserToken extends ParentNodeSelectorPar
                                             final String text) {
         super(value, text);
 
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(value);
-        final int count = without.size();
-        if (1 != count) {
-            throw new IllegalArgumentException("Expected 1 token but got " + count + "=" + without);
-        }
+        final List<ParserToken> without = ParserToken.filterWithoutNoiseAndGreaterThanEqualCount(
+            value,
+            1
+        );
 
         this.parameter = without.get(0).cast(NodeSelectorParserToken.class);
     }
