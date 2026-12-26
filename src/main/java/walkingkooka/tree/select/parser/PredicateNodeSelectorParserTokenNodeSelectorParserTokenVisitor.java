@@ -53,7 +53,7 @@ final class PredicateNodeSelectorParserTokenNodeSelectorParserTokenVisitor exten
         final List<Expression> nodes = visitor.children;
         final int count = nodes.size();
         if (1 != count) {
-            throw new IllegalArgumentException("Expected either 0 or 1 Expressions but got " + count + "=" + nodes);
+            throw new IllegalArgumentException("Invalid expression count " + count + " > 1");
         }
 
         return nodes.get(0);
