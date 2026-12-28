@@ -31,7 +31,7 @@ functions.
 
 ## [ExpressionNumber](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/ExpressionNumber.java)
 
-An abstraction holding a number value within an `Expression`, which available choices including:
+An abstraction holding a number value within an `Expression`, with the following available choices:
 
 - `BigDecimal` slower but more precision and various `Rounding` options.
 - `double` faster but limited 64-bit precision
@@ -43,14 +43,13 @@ A context accompanies the evaluation of an `Expression` and provides context awa
 
 - A powerful construct that supports many values and behaviours that modify evaluation of an expression.
 - Provides the preferred `ExpressionNumber` to use at evaluation time, during number / calculations.
--
 
 Extends [LocaleContext](https://github.com/mP1/walkingkooka-locale/blob/master/src/main/java/walkingkooka/locale/LocaleContext.java),
 which provides locale aware values such as decimal point, currency, day names and more.
 
 ## [ExpressionFunction](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/function/ExpressionFunction.java)
 
-A function provides an independent function which describes
+An executable function with an `EnvironmentEvaluationContext`.
 
 - *name*
   The [name](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/ExpressionFunctionName.java),
