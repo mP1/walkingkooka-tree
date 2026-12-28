@@ -19,6 +19,14 @@ Examples of trees in computing:
 
 Before expanding on their utility consider the following key classes/interfaces.
 
+## [TreeConverters](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/convert/TreeConverters.java)
+
+A collection of converters related to new types in this project.
+
+- [number-or-expression-number-to-expression-number](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/convert/TreeConverterSharedNumberOrExpressionNumberToNumber.java)
+- [to-expression-number-then](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/convert/TreeConverterSharedToExpressionNumberThen.java)
+- [to-number-or-expression-number](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/convert/TreeConverterSharedToNumberOrExpressionNumber.java)
+
 # [Expression](https://github.com/mP1/walkingkooka-tree/tree/master/src/main/java/walkingkooka/tree/expression/Expression.java)
 
 An agnostic AST that supports complex expressions, including computation, logical operands and invoking user defined
