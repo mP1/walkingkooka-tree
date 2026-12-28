@@ -79,6 +79,6 @@ final class TreeConverterToExpression<C extends TreeConverterContext> extends Tr
 
     @Override
     public String toString() {
-        return "to" + Expression.class.getSimpleName();
+        return "to " + Expression.class.getSimpleName();
     }
 }
