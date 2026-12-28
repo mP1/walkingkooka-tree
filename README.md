@@ -6,7 +6,7 @@
 ![](https://tokei.rs/b1/github/mP1/walkingkooka-tree)
 [![J2CL compatible](https://img.shields.io/badge/J2CL-compatible-brightgreen.svg)](https://github.com/mP1/j2cl-central)
 
-## Background
+# Background
 
 Trees are everywhere in computing, representing more complex than a list or sequence. The former is two dimensional,
 while the other is linear or one dimensional.
@@ -27,7 +27,7 @@ A collection of converters related to new types in this project.
 - [to-expression-number-then](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/convert/TreeConverterSharedToExpressionNumberThen.java)
 - [to-number-or-expression-number](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/convert/TreeConverterSharedToNumberOrExpressionNumber.java)
 
-# [Expression](https://github.com/mP1/walkingkooka-tree/tree/master/src/main/java/walkingkooka/tree/expression/Expression.java)
+## [Expression](https://github.com/mP1/walkingkooka-tree/tree/master/src/main/java/walkingkooka/tree/expression/Expression.java)
 
 An agnostic AST that supports complex expressions, including computation, logical operands and invoking user defined
 functions.
@@ -37,7 +37,7 @@ functions.
 - Fully traversable
 - May be evaluated - see below
 
-## [ExpressionNumber](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/ExpressionNumber.java)
+### [ExpressionNumber](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/ExpressionNumber.java)
 
 An abstraction holding a number value within an `Expression`, with the following available choices:
 
@@ -45,7 +45,7 @@ An abstraction holding a number value within an `Expression`, with the following
 - `double` faster but limited 64-bit precision
 - `float` fastest but limited 32-bit precision [TODO](https://github.com/mP1/walkingkooka-tree/issues/722)
 
-## [ExpressionEvaluationContext](https://github.com/mP1/walkingkooka-tree/tree/master/src/main/java/walkingkooka/tree/expression/ExpressionEvaluationContext.java)
+### [ExpressionEvaluationContext](https://github.com/mP1/walkingkooka-tree/tree/master/src/main/java/walkingkooka/tree/expression/ExpressionEvaluationContext.java)
 
 A context accompanies the evaluation of an `Expression` and provides context aware values and behaviours.
 
@@ -55,7 +55,7 @@ A context accompanies the evaluation of an `Expression` and provides context awa
 Extends [LocaleContext](https://github.com/mP1/walkingkooka-locale/blob/master/src/main/java/walkingkooka/locale/LocaleContext.java),
 which provides locale aware values such as decimal point, currency, day names and more.
 
-## [ExpressionFunction](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/function/ExpressionFunction.java)
+### [ExpressionFunction](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/function/ExpressionFunction.java)
 
 An executable function with an `EnvironmentEvaluationContext`.
 
@@ -67,7 +67,7 @@ An executable function with an `EnvironmentEvaluationContext`.
 - *purity* Useful to determine whether the computed value can be cached, Within a spreadsheet this can help improve
   speed by avoiding unnecessary recalculations, because component values have or will never change.
 
-### [ExpressionFunction(s)](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/function/ExpressionFunction.java)
+#### [ExpressionFunction (s)](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/function/ExpressionFunction.java)
 
 - [basic](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/function/TreeExpressionFunctionBasic.java)
 - [currency](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/function/TreeExpressionFunctionCurrency.java)
@@ -99,7 +99,7 @@ The accompanying
 when executing a function uses the function metadata to convert values to the target type as necessary, supporting a
 type-safe but dynamic conversions as necessary.
 
-### [Projects](https://github.com/mP1?tab=repositories&q=function&type=&language=&sort=)
+#### [Projects](https://github.com/mP1?tab=repositories&q=function&type=&language=&sort=)
 
 The following function projects hold many functions, and can be used in any `Expression` context including Spreadsheets.
 
@@ -115,7 +115,7 @@ The following function projects hold many functions, and can be used in any `Exp
 - [walkingkooka-spreadsheet-expression-function](https://github.com/mP1/walkingkooka-spreadsheet-expression-function)
   Contains additional functions that can be executed within a spreadsheet expression context.
 
-# [Node](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/Node.java)
+## [Node](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/Node.java)
 
 A `Node` is a unit within a tree, coming in two forms, leaves and parent nodes with the former never having children
 while the later possibly containing zero or more children. Numerous `Node` implementations include:
@@ -129,21 +129,21 @@ while the later possibly containing zero or more children. Numerous `Node` imple
   highlight support
 - [Xml](https://github.com/mP1/walkingkooka-tree-xml/tree/master/src/main/java/walkingkooka/tree/xml) Xml documents
 
-## [Select](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/select)
+### [NodePatch](https://github.com/mP1/walkingkooka-tree-patch/blob/master/src/main/java/walkingkooka/tree/patch/NodePatch.java)
+
+A `NodePatch` is an equivalent technology similar to [json-patch](http://jsonpatch.com) but supports all `Node`
+technologies.
+
+### [NodePointer](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/pointer/NodePointer.java)
+
+A `NodePointer` supports path navigation/selection over a `Node` and is similar in syntax and features
+to [JSON POINTER](https://datatracker.ietf.org/doc/html/rfc6901). Like `Select` is can operate against any of the above
+mentioned `Node` implementations.
+
+### [Select](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/select)
 
 A selector represents a query which may be used to match `Node` within a node graph, equivalent to
 [XPATH](https://en.wikipedia.org/wiki/XPath)
 
 - Almost identical in syntax and effective functionality to that of XPATH.
 - May be executed using any of the many `Node` implementations.
-
-## [NodePointer](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/pointer/NodePointer.java)
-
-A `NodePointer` supports path navigation/selection over a `Node` and is similar in syntax and features
-to [JSON POINTER](https://datatracker.ietf.org/doc/html/rfc6901). Like `Select` is can operate against any of the above
-mentioned `Node` implementations.
-
-## [NodePatch](https://github.com/mP1/walkingkooka-tree-patch/blob/master/src/main/java/walkingkooka/tree/patch/NodePatch.java)
-
-A `NodePatch` is an equivalent technology similar to [json-patch](http://jsonpatch.com) but supports all `Node`
-technologies.
