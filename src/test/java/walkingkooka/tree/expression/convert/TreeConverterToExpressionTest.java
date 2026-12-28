@@ -85,7 +85,7 @@ public final class TreeConverterToExpressionTest extends TreeConverterTestCase<T
     public void testToString() {
         this.toStringAndCheck(
             TreeConverterToExpression.instance(),
-            "toExpression"
+            "to Expression"
         );
     }
 
