@@ -41,6 +41,13 @@ public final class TreeConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@link TreeConverterToExpression}
+     */
+    public static <C extends TreeConverterContext> Converter<C> toExpression() {
+        return TreeConverterToExpression.instance();
+    }
+
+    /**
      * {@see TreeConverterSharedToExpressionNumberThen}
      */
     public static <C extends TreeConverterContext> Converter<C> toExpressionNumberThen(final Converter<C> toExpressionNumber,
