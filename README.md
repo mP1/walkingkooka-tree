@@ -24,6 +24,7 @@ Before expanding on their utility consider the following key classes/interfaces.
 A collection of converters related to new types in this project.
 
 - [number-or-expression-number-to-expression-number](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/convert/TreeConverterSharedNumberOrExpressionNumberToNumber.java)
+- [to-expression](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/convert/TreeConverterToExpression.java)
 - [to-expression-number-then](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/convert/TreeConverterSharedToExpressionNumberThen.java)
 - [to-number-or-expression-number](https://github.com/mP1/walkingkooka-tree/blob/master/src/main/java/walkingkooka/tree/expression/convert/TreeConverterSharedToNumberOrExpressionNumber.java)
 
